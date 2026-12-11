@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CetakPro Tools — Admin Isi Koin AI</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #00b28a;
+      --accent-hover: #059669;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #052e25;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    h1 { margin: 0; font-size: 18px; }
+    .sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; margin-top: 14px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 8px; align-items: stretch; }
+    .row input { flex: 1; }
+    .btn-sec {
+      margin-top: 0;
+      width: auto;
+      padding: 0 14px;
+      background: #334155;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .btn-sec:hover { background: #475569; }
+    .packages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pkg {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      background: #0f172a;
+      transition: 0.15s;
+    }
+    .pkg.active {
+      border-color: var(--accent);
+      background: rgba(0, 178, 138, 0.12);
+    }
+    .pkg-title { font-weight: 700; font-size: 14px; }
+    .pkg-price { font-size: 12px; color: var(--accent); margin-top: 4px; }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #052e25;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); color: #fff; }
+    .status {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      display: none;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    code { color: #5eead4; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">CP</div>
+      <div>
+        <h1>CetakPro Tools — Panel Isi Saldo</h1>
+        <p class="sub">GitHub Pages + Cloudflare Worker &amp; D1</p>
+      </div>
+    </div>
+
+    <label for="apiBase">Endpoint API Cloudflare Worker</label>
+    <input id="apiBase" type="url" value="https://cetakpro-api.SUBDOMAIN.workers.dev/plugin/api" />
+
+    <label for="adminKey">Admin Key (disimpan lokal di browser ini)</label>
+    <input id="adminKey" type="password" placeholder="Masukkan ADMIN_KEY Worker Anda" />
+
+    <label for="email">Email User CetakPro</label>
+    <div class="row">
+      <input id="email" type="email" placeholder="user@email.com" required />
+      <button id="btnCheck" class="btn-sec" type="button">Cek Saldo</button>
+    </div>
+
+    <label>Pilih Paket atau Isi Koin Manual</label>
+    <div class="packages" id="packages">
+      <div class="pkg active" data-pkg="50">
+        <div class="pkg-title">+50 Koin AI</div>
+        <div class="pkg-price">Paket Hemat</div>
+      </div>
+      <div class="pkg" data-pkg="150">
+        <div class="pkg-title">+150 Koin AI</div>
+        <div class="pkg-price">Paket Populer</div>
+      </div>
+      <div class="pkg" data-pkg="500">
+        <div class="pkg-title">+500 Koin AI</div>
+        <div class="pkg-price">Paket Studio</div>
+      </div>
+      <div class="pkg" data-pkg="pro_1y">
+        <div class="pkg-title">★ PRO 1 Tahun</div>
+        <div class="pkg-price">+365 Hari PRO</div>
+      </div>
+    </div>
+
+    <label for="customCoins">Atau Jumlah Koin Custom (opsional, kosongkan jika pakai paket)</label>
+    <input id="customCoins" type="number" min="1" placeholder="Contoh: 100" />
+
+    <button id="btnSubmit" type="button">Isi Saldo ke User</button>
+    <div id="status" class="status"></div>
+
+    <p class="note">
+      User harus sudah <b>Register</b> di aplikasi CetakPro terlebih dahulu. Saldo yang diisi akan
+      langsung muncul saat user menekan tombol <b>Refresh Saldo Koin</b> di aplikasi.
+    </p>
+  </div>
+
+  <script>
+    let selectedPkg = '50';
+    const apiInput = document.getElementById('apiBase');
+    const keyInput = document.getElementById('adminKey');
+    const emailInput = document.getElementById('email');
+    const customInput = document.getElementById('customCoins');
+    const statusBox = document.getElementById('status');
+
+    // Simpan konfigurasi URL & Admin Key di localStorage browser admin
+    apiInput.value = localStorage.getItem('cp_api_base') || apiInput.value;
+    keyInput.value = localStorage.getItem('cp_admin_key') || '';
+
+    document.querySelectorAll('.pkg').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.pkg').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        selectedPkg = el.dataset.pkg;
+        customInput.value = '';
+      });
+    });
+
+    function getCfg() {
+      const apiBase = apiInput.value.trim().replace(/\/+$/, '');
+      const adminKey = keyInput.value.trim();
+      localStorage.setItem('cp_api_base', apiBase);
+      localStorage.setItem('cp_admin_key', adminKey);
+      return { apiBase, adminKey };
+    }
+
+    function showStatus(msg) {
+      statusBox.style.display = 'block';
+      statusBox.textContent = msg;
+    }
+
+    document.getElementById('btnCheck').addEventListener('click', async () => {
+      const { apiBase, adminKey } = getCfg();
+      const email = emailInput.value.trim();
+      if (!email || !adminKey) {
+        showStatus('Isi Admin Key dan Email user terlebih dahulu.');
+        return;
+      }
+      showStatus('Mengecek data user...');
+      try {
+        const res = await fetch(`${apiBase}/admin/user?email=${encodeURIComponent(email)}`, {
+          headers: { 'X-Admin-Key': adminKey }
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showStatus(`Gagal (${res.status}): ${data.error || JSON.stringify(data)}`);
+          return;
+        }
+        showStatus(`Nama: ${data.name}\nEmail: ${data.email}\nSaldo Koin: ${data.coins}\nStatus PRO: ${data.is_pro ? 'Aktif s/d ' + data.pro_expires_at : 'Tidak'}`);
+      } catch (err) {
+        showStatus(`Error koneksi: ${err.message}`);
+      }
+    });
+
+    document.getElementById('btnSubmit').addEventListener('click', async () => {
+      const { apiBase, adminKey } = getCfg();
+      const email = emailInput.value.trim();
+      const pkg = customInput.value.trim() ? String(parseInt(customInput.value, 10)) : selectedPkg;
+
+      if (!email || !adminKey) {
+        showStatus('Isi Admin Key dan Email user terlebih dahulu.');
+        return;
+      }
+
+      showStatus('Memproses pengisian saldo...');
+      try {
+        const res = await fetch(`${apiBase}/admin/topup`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Key': adminKey
+          },
+          body: JSON.stringify({ email, package: pkg })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showStatus(`Gagal (${res.status}): ${data.error || JSON.stringify(data)}`);
+          return;
+        }
+        const u = data.user;
+        showStatus(`BERHASIL!\nEmail: ${u.email}\nSaldo Koin Baru: ${u.coins}\nStatus PRO: ${u.is_pro ? 'Aktif s/d ' + u.pro_expires_at : 'Tidak'}`);
+      } catch (err) {
+        showStatus(`Error koneksi: ${err.message}`);
+      }
+    });
+  </script>
+</body>
+</html>
