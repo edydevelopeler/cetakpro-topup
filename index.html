@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +15,12 @@
       --accent: #00b28a;
       --accent-hover: #059669;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -25,6 +31,7 @@
       justify-content: center;
       padding: 20px;
     }
+
     .container {
       width: 100%;
       max-width: 500px;
@@ -32,14 +39,16 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
+
     .header {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 18px;
     }
+
     .badge {
       width: 42px;
       height: 42px;
@@ -51,9 +60,26 @@
       place-items: center;
       font-size: 18px;
     }
-    h1 { margin: 0; font-size: 18px; }
-    .sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; margin-top: 14px; }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+
     input {
       width: 100%;
       padding: 10px 12px;
@@ -63,8 +89,17 @@
       color: var(--text);
       font-size: 14px;
     }
-    .row { display: flex; gap: 8px; align-items: stretch; }
-    .row input { flex: 1; }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .row input {
+      flex: 1;
+    }
+
     .btn-sec {
       margin-top: 0;
       width: auto;
@@ -73,13 +108,18 @@
       color: var(--text);
       font-weight: 600;
     }
-    .btn-sec:hover { background: #475569; }
+
+    .btn-sec:hover {
+      background: #475569;
+    }
+
     .packages {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 8px;
     }
+
     .pkg {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -88,12 +128,23 @@
       background: #0f172a;
       transition: 0.15s;
     }
+
     .pkg.active {
       border-color: var(--accent);
       background: rgba(0, 178, 138, 0.12);
     }
-    .pkg-title { font-weight: 700; font-size: 14px; }
-    .pkg-price { font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+    .pkg-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .pkg-price {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
     button {
       width: 100%;
       margin-top: 16px;
@@ -106,7 +157,12 @@
       font-size: 14px;
       cursor: pointer;
     }
-    button:hover { background: var(--accent-hover); color: #fff; }
+
+    button:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
     .status {
       margin-top: 14px;
       padding: 10px 12px;
@@ -118,15 +174,20 @@
       white-space: pre-wrap;
       line-height: 1.5;
     }
+
     .note {
       margin-top: 16px;
       font-size: 12px;
       color: var(--muted);
       line-height: 1.5;
     }
-    code { color: #5eead4; }
+
+    code {
+      color: #5eead4;
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
     <div class="header">
@@ -169,8 +230,8 @@
       </div>
     </div>
 
-    <label for="customCoins">Atau Jumlah Koin Custom (opsional, kosongkan jika pakai paket)</label>
-    <input id="customCoins" type="number" min="1" placeholder="Contoh: 100" />
+    <label for="customCoins">Atau Jumlah Koin Custom (maks. 2.147.483.647)</label>
+    <input id="customCoins" type="number" min="1" max="2147483647" placeholder="Contoh: 1000" />
 
     <button id="btnSubmit" type="button">Isi Saldo ke User</button>
     <div id="status" class="status"></div>
@@ -271,4 +332,5 @@
     });
   </script>
 </body>
+
 </html>
